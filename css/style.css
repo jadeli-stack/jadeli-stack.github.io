@@ -1,0 +1,310 @@
+/* ============================================
+   Glassmorphism personal site — shared styles
+   Theme: warm frosted glass over a dusk landscape
+   Edit the variables below to re-theme everything.
+   ============================================ */
+
+:root {
+  --ink: #2e2a26;             /* main text — warm charcoal */
+  --ink-soft: #544e47;        /* secondary text */
+  --ink-faint: #7d756c;       /* muted text */
+  --accent: #9c5a41;          /* links — terracotta */
+  --accent-deep: #7a4634;
+
+  --charcoal: #2b2723;        /* primary buttons, active states */
+  --cream: #f4f0ea;           /* text on charcoal */
+
+  --glass: rgba(242, 238, 232, 0.38);
+  --glass-strong: rgba(245, 241, 236, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 8px 32px rgba(40, 33, 27, 0.18);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --maxw: 880px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #8b7668;
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- dusk landscape backdrop ---
+   To use a real photo instead, drop assets/bg.jpg into the project and
+   replace the background lines below with:
+     background: url("../assets/bg.jpg") center / cover no-repeat fixed;
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(520px 360px at 62% 38%, rgba(255, 226, 194, 0.45) 0%, transparent 70%),
+    radial-gradient(900px 500px at 15% 100%, rgba(58, 38, 30, 0.55) 0%, transparent 65%),
+    radial-gradient(800px 450px at 95% 92%, rgba(74, 46, 34, 0.5) 0%, transparent 60%),
+    linear-gradient(180deg,
+      #8f99a5 0%,
+      #a49a99 24%,
+      #bd9c8b 46%,
+      #a4715a 66%,
+      #7c4f3c 84%,
+      #5d3a2c 100%);
+}
+
+/* --- layout --- */
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* --- nav --- */
+nav.glass-nav {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
+  margin: 20px auto 40px;
+  max-width: var(--maxw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--glass-shadow);
+}
+
+nav.glass-nav .brand {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+nav.glass-nav .links {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+nav.glass-nav .links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav.glass-nav .links a:hover {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+}
+
+nav.glass-nav .links a.active {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+/* --- glass cards --- */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  padding: 32px 36px;
+  margin-bottom: 28px;
+}
+
+.card.tight { padding: 22px 26px; }
+
+/* --- typography --- */
+h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+
+h3 { font-size: 17px; margin: 0 0 6px; }
+
+p { margin: 0 0 14px; color: var(--ink-soft); }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent-deep); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+
+.muted { color: var(--ink-faint); font-size: 14px; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--glass-border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+/* --- hero --- */
+.hero {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero .avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #c49a82, #6e4a3a);
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 40px;
+  font-weight: 700;
+  object-fit: cover;
+}
+
+/* --- pills / tags --- */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.pill {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--glass-border);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+a.pill { color: var(--accent-deep); }
+
+/* --- buttons --- */
+.btn {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+.btn.primary {
+  background: var(--charcoal);
+  color: var(--cream);
+  box-shadow: 0 4px 16px rgba(43, 39, 35, 0.35);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+}
+
+/* --- grids --- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* --- publication / list rows --- */
+.pub {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+.pub:last-child { border-bottom: none; padding-bottom: 0; }
+.pub:first-of-type { padding-top: 6px; }
+
+.pub .title { font-weight: 600; color: var(--ink); }
+.pub .meta { font-size: 14px; color: var(--ink-faint); margin: 2px 0 6px; }
+.pub .links a { font-size: 13px; font-weight: 600; margin-right: 12px; }
+
+/* --- blog list --- */
+.post-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+.post-row:last-child { border-bottom: none; }
+.post-row .date { font-size: 13px; color: var(--ink-faint); white-space: nowrap; }
+
+/* --- article (blog post body) --- */
+article.post h1 { font-size: clamp(26px, 4vw, 34px); }
+article.post p { font-size: 16.5px; }
+article.post blockquote {
+  margin: 20px 0;
+  padding: 14px 22px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* --- CV table-ish rows --- */
+.cv-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+.cv-row:last-child { border-bottom: none; }
+.cv-row .when { font-size: 14px; color: var(--ink-faint); font-weight: 500; }
+
+/* --- footer --- */
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 248, 240, 0.8);
+  text-shadow: 0 1px 8px rgba(40, 25, 18, 0.35);
+  padding: 30px 0 10px;
+}
+
+/* --- responsive --- */
+@media (max-width: 640px) {
+  .hero { flex-direction: column; text-align: center; }
+  .pills, .hero-actions { justify-content: center; }
+  nav.glass-nav { margin: 12px 16px 32px; flex-direction: column; gap: 8px; }
+  .cv-row { grid-template-columns: 1fr; gap: 2px; }
+  .card { padding: 24px 22px; }
+}
